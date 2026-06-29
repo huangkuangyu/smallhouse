@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment variables
+backend/.env
+
+# Audio storage (runtime data)
+backend/storage/audios/
+backend/storage/*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

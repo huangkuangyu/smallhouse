@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台 - 智能对话辅助驾驶系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-l-4 border-primary;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <div class="w-64 bg-white shadow-md flex flex-col">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-bold text-primary flex items-center">
+                    <i class="fa fa-comments-o mr-2"></i>
+                    对话辅助系统
+                </h2>
+            </div>
+            <nav class="flex-1 pt-4">
+                <a href="workbench.html" class="sidebar-item-active flex items-center px-6 py-3 mb-1">
+                    <i class="fa fa-home w-5 text-center mr-3"></i>
+                    <span>工作台</span>
+                </a>
+                <a href="history.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-history w-5 text-center mr-3"></i>
+                    <span>历史记录</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-cog w-5 text-center mr-3"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部栏 -->
+            <header class="h-16 bg-white shadow-sm px-6 flex items-center justify-between">
+                <h1 class="text-xl font-semibold">工作台</h1>
+                <div class="flex items-center">
+                    <button class="text-gray-600 mr-4">
+                        <i class="fa fa-bell-o text-lg"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <span class="text-gray-700">管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区 -->
+            <main class="flex-1 overflow-auto p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 左侧：场景选择 -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h2 class="text-lg font-bold mb-4 flex items-center">
+                                <i class="fa fa-th-large text-primary mr-2"></i>
+                                选择对话场景
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- 技术面试场景 -->
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="scene" class="hidden" checked>
+                                    <div class="border-2 border-primary rounded-lg p-4 h-full bg-primary/5">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
+                                                <i class="fa fa-code text-primary"></i>
+                                            </div>
+                                            <div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-white text-xs">
+                                                <i class="fa fa-check"></i>
+                                            </div>
+                                        </div>
+                                        <h3 class="font-bold mb-1">技术面试</h3>
+                                        <p class="text-sm text-gray-500">面试技术开发岗位，自动生成专业技术问题</p>
+                                    </div>
+                                </label>
+
+                                <!-- HR面试场景 -->
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="scene" class="hidden">
+                                    <div class="border-2 border-gray-200 hover:border-primary rounded-lg p-4 h-full hover:bg-primary/5 transition-colors">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="w-10 h-10 bg-warning/20 rounded-lg flex items-center justify-center">
+                                                <i class="fa fa-users text-warning"></i>
+                                            </div>
+                                            <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+                                        </div>
+                                        <h3 class="font-bold mb-1">HR面试</h3>
+                                        <p class="text-sm text-gray-500">人力资源面试，考察综合素质、稳定性</p>
+                                    </div>
+                                </label>
+
+                                <!-- 商务洽谈场景 -->
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="scene" class="hidden">
+                                    <div class="border-2 border-gray-200 hover:border-primary rounded-lg p-4 h-full hover:bg-primary/5 transition-colors">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="w-10 h-10 bg-success/20 rounded-lg flex items-center justify-center">
+                                                <i class="fa fa-handshake-o text-success"></i>
+                                            </div>
+                                            <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+                                        </div>
+                                        <h3 class="font-bold mb-1">商务洽谈</h3>
+                                        <p class="text-sm text-gray-500">商务沟通、客户谈判，辅助生成沟通策略</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 资料上传 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h2 class="text-lg font-bold mb-4 flex items-center">
+                                <i class="fa fa-upload text-primary mr-2"></i>
+                                上传参考资料
+                            </h2>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer mb-4">
+                                <i class="fa fa-cloud-upload text-4xl text-gray-400 mb-3"></i>
+                                <p class="text-gray-600 mb-1">拖拽文件到此处，或点击上传</p>
+                                <p class="text-sm text-gray-500">支持PDF、Word、Markdown、TXT格式，最大50MB</p>
+                                <button class="mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                    选择文件
+                                </button>
+                            </div>
+
+                            <!-- 已上传文件列表 -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-pdf-o text-danger text-xl mr-3"></i>
+                                        <div>
+                                            <p class="font-medium">Java后端岗位JD.pdf</p>
+                                            <p class="text-xs text-gray-500">2.4MB · 解析完成</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-danger">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-word-o text-primary text-xl mr-3"></i>
+                                        <div>
+                                            <p class="font-medium">候选人张三简历.docx</p>
+                                            <p class="text-xs text-gray-500">1.2MB · 解析完成</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-danger">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：创建对话 -->
+                    <div>
+                        <div class="bg-white rounded-xl p-6 card-shadow sticky top-6">
+                            <h2 class="text-lg font-bold mb-4 flex items-center">
+                                <i class="fa fa-plus-circle text-primary mr-2"></i>
+                                创建新对话
+                            </h2>
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">对话标题</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="比如：张三-技术面试">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">提问偏好</label>
+                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                        <option value="deep">深挖型（深入考察技术深度）</option>
+                                        <option value="friendly">友好型（轻松交流，降低压力）</option>
+                                        <option value="stress">压力型（高强度提问，考察抗压能力）</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">评价权重</label>
+                                    <div class="space-y-2">
+                                        <div>
+                                            <div class="flex justify-between text-sm mb-1">
+                                                <span>技术能力</span>
+                                                <span>60%</span>
+                                            </div>
+                                            <input type="range" min="0" max="100" value="60" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-sm mb-1">
+                                                <span>沟通能力</span>
+                                                <span>20%</span>
+                                            </div>
+                                            <input type="range" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-sm mb-1">
+                                                <span>逻辑思维</span>
+                                                <span>20%</span>
+                                            </div>
+                                            <input type="range" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center">
+                                    <i class="fa fa-play-circle mr-2"></i>
+                                    开始对话
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

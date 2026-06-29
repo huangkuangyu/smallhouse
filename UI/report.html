@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评估报告 - 智能对话辅助驾驶系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-l-4 border-primary;
+            }
+            .score-ring {
+                background: conic-gradient(#00B42A 85%, #E5E7EB 0%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <div class="w-64 bg-white shadow-md flex flex-col">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-bold text-primary flex items-center">
+                    <i class="fa fa-comments-o mr-2"></i>
+                    对话辅助系统
+                </h2>
+            </div>
+            <nav class="flex-1 pt-4">
+                <a href="workbench.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-home w-5 text-center mr-3"></i>
+                    <span>工作台</span>
+                </a>
+                <a href="history.html" class="sidebar-item-active flex items-center px-6 py-3 mb-1">
+                    <i class="fa fa-history w-5 text-center mr-3"></i>
+                    <span>历史记录</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-cog w-5 text-center mr-3"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部栏 -->
+            <header class="h-16 bg-white shadow-sm px-6 flex items-center justify-between">
+                <div class="flex items-center">
+                    <a href="history.html" class="mr-4 text-gray-500 hover:text-primary">
+                        <i class="fa fa-arrow-left"></i>
+                    </a>
+                    <h1 class="text-xl font-semibold">面试评估报告：张三-Java后端面试</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="px-3 py-1.5 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        <i class="fa fa-print mr-1"></i> 打印
+                    </button>
+                    <button class="px-3 py-1.5 bg-primary text-white rounded-lg hover:bg-primary/90">
+                        <i class="fa fa-download mr-1"></i> 导出PDF
+                    </button>
+                </div>
+            </header>
+
+            <!-- 内容区 -->
+            <main class="flex-1 overflow-auto p-6">
+                <div class="max-w-5xl mx-auto">
+                    <!-- 报告头部 -->
+                    <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                            <!-- 综合评分 -->
+                            <div class="flex-shrink-0">
+                                <div class="w-36 h-36 rounded-full score-ring flex items-center justify-center">
+                                    <div class="w-28 h-28 rounded-full bg-white flex flex-col items-center justify-center">
+                                        <span class="text-4xl font-bold text-success">85</span>
+                                        <span class="text-sm text-gray-500">综合评分</span>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <span class="px-3 py-1 bg-success/10 text-success rounded-full text-sm font-medium">强烈推荐</span>
+                                </div>
+                            </div>
+                            <!-- 基本信息 -->
+                            <div class="flex-1">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                    <div>
+                                        <p class="text-sm text-gray-500 mb-1">候选人</p>
+                                        <p class="font-medium">张三</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 mb-1">面试岗位</p>
+                                        <p class="font-medium">Java后端开发工程师</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 mb-1">面试时间</p>
+                                        <p class="font-medium">2026-06-27 14:30</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500 mb-1">面试时长</p>
+                                        <p class="font-medium">45分钟</p>
+                                    </div>
+                                </div>
+                                <!-- 雷达图 -->
+                                <div class="h-64">
+                                    <canvas id="radarChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 维度得分详情 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-bold mb-4">能力维度详情</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-medium">技术能力</span>
+                                    <span class="text-success font-bold">88分</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                                    <div class="bg-success h-2 rounded-full" style="width: 88%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600">Java基础扎实，对Spring Boot、MyBatis等框架使用熟练，分布式相关知识有一定了解但不够深入。</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-medium">沟通能力</span>
+                                    <span class="text-success font-bold">80分</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                                    <div class="bg-success h-2 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600">表达清晰，能够准确描述自己的项目经验和技术理解，沟通态度积极，有较好的团队协作意识。</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-medium">逻辑思维</span>
+                                    <span class="text-success font-bold">87分</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                                    <div class="bg-success h-2 rounded-full" style="width: 87%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600">问题分析能力较强，能够快速理解问题意图，有条理地分析和解决问题，考虑问题比较全面。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 优缺点总结 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- 优势 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h2 class="text-lg font-bold mb-4 flex items-center">
+                                <i class="fa fa-thumbs-up text-success mr-2"></i>
+                                核心优势
+                            </h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-check-circle text-success mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">3年Java开发经验，技术基础扎实，对主流框架使用熟练</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-check-circle text-success mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">有完整的电商项目开发经验，参与过从需求到上线的全流程</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-check-circle text-success mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">学习能力强，主动了解新技术，对微服务架构有一定研究</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-check-circle text-success mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">沟通表达清晰，逻辑思维能力强，有良好的团队协作精神</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- 风险点 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h2 class="text-lg font-bold mb-4 flex items-center">
+                                <i class="fa fa-exclamation-triangle text-warning mr-2"></i>
+                                风险点提示
+                            </h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-exclamation-circle text-warning mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">分布式系统相关经验不足，对微服务治理、分布式事务的了解不够深入</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-exclamation-circle text-warning mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">性能优化经验较少，对高并发场景的处理经验有待提升</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa fa-exclamation-circle text-warning mt-1 flex-shrink-0"></i>
+                                    <p class="text-gray-700">期望薪资略高于岗位预算，需要进一步沟通确认</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 待跟进问题 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                        <h2 class="text-lg font-bold mb-4 flex items-center">
+                            <i class="fa fa-list-alt text-primary mr-2"></i>
+                            待跟进问题
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                <span class="w-6 h-6 bg-primary rounded-full text-white flex items-center justify-center text-xs flex-shrink-0">1</span>
+                                <div>
+                                    <p class="font-medium">确认期望薪资是否可协商</p>
+                                    <p class="text-sm text-gray-500 mt-1">候选人期望薪资为25K/月，比岗位预算上限高10%，需要HR沟通确认是否可调整</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                <span class="w-6 h-6 bg-primary rounded-full text-white flex items-center justify-center text-xs flex-shrink-0">2</span>
+                                <div>
+                                    <p class="font-medium">安排二面考察分布式系统能力</p>
+                                    <p class="text-sm text-gray-500 mt-1">由架构师进行二面，重点考察分布式系统设计、高并发场景处理能力</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                <span class="w-6 h-6 bg-primary rounded-full text-white flex items-center justify-center text-xs flex-shrink-0">3</span>
+                                <div>
+                                    <p class="font-medium">背调确认过往项目经验真实性</p>
+                                    <p class="text-sm text-gray-500 mt-1">联系前公司确认候选人工作经历和项目参与情况，核实能力真实性</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 总结建议 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <h2 class="text-lg font-bold mb-4 flex items-center">
+                            <i class="fa fa-lightbulb-o text-warning mr-2"></i>
+                            最终建议
+                        </h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            综合来看，候选人张三整体能力符合岗位要求，技术基础扎实，沟通能力和逻辑思维能力较好，有较强的学习意愿和发展潜力。虽然在分布式系统和性能优化方面经验略有不足，但可以通过后续培训和项目实践提升。建议进入二面环节，进一步考察分布式技术能力，同时与候选人沟通薪资预期，如能达成一致可考虑录用。
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="text-sm text-gray-500">
+                                <i class="fa fa-user mr-1"></i>
+                                面试官：李明 · 2026-06-27 15:20
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // 初始化雷达图
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['技术能力', '沟通能力', '逻辑思维', '学习能力', '稳定性'],
+                datasets: [{
+                    label: '得分',
+                    data: [88, 80, 87, 85, 78],
+                    backgroundColor: 'rgba(22, 93, 255, 0.2)',
+                    borderColor: 'rgba(22, 93, 255, 0.8)',
+                    pointBackgroundColor: 'rgba(22, 93, 255, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(22, 93, 255, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

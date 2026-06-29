@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - 智能对话辅助驾驶系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-l-4 border-primary;
+            }
+            .settings-tab-active {
+                @apply border-b-2 border-primary text-primary font-medium;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <div class="w-64 bg-white shadow-md flex flex-col">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-bold text-primary flex items-center">
+                    <i class="fa fa-comments-o mr-2"></i>
+                    对话辅助系统
+                </h2>
+            </div>
+            <nav class="flex-1 pt-4">
+                <a href="workbench.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-home w-5 text-center mr-3"></i>
+                    <span>工作台</span>
+                </a>
+                <a href="history.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-history w-5 text-center mr-3"></i>
+                    <span>历史记录</span>
+                </a>
+                <a href="settings.html" class="sidebar-item-active flex items-center px-6 py-3 mb-1">
+                    <i class="fa fa-cog w-5 text-center mr-3"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部栏 -->
+            <header class="h-16 bg-white shadow-sm px-6 flex items-center justify-between">
+                <h1 class="text-xl font-semibold">系统设置</h1>
+                <div class="flex items-center">
+                    <button class="text-gray-600 mr-4">
+                        <i class="fa fa-bell-o text-lg"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <span class="text-gray-700">管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区 -->
+            <main class="flex-1 overflow-auto p-6">
+                <div class="bg-white rounded-xl card-shadow overflow-hidden">
+                    <!-- 设置标签栏 -->
+                    <div class="border-b border-gray-200">
+                        <div class="flex">
+                            <button class="settings-tab-active px-6 py-4">
+                                <i class="fa fa-key mr-2"></i>
+                                API配置
+                            </button>
+                            <button class="px-6 py-4 text-gray-600 hover:text-primary">
+                                <i class="fa fa-database mr-2"></i>
+                                数据库配置
+                            </button>
+                            <button class="px-6 py-4 text-gray-600 hover:text-primary">
+                                <i class="fa fa-folder-open mr-2"></i>
+                                存储配置
+                            </button>
+                            <button class="px-6 py-4 text-gray-600 hover:text-primary">
+                                <i class="fa fa-sliders mr-2"></i>
+                                功能设置
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 设置内容区 -->
+                    <div class="p-6">
+                        <form class="max-w-3xl">
+                            <!-- 阿里百炼配置 -->
+                            <div class="mb-8">
+                                <h2 class="text-lg font-bold mb-4 pb-2 border-b border-gray-200">阿里百炼配置</h2>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">API Key</label>
+                                        <input type="password" value="sk-2702af01d3f648e69e948f7f8fb68822" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Base URL</label>
+                                        <input type="text" value="https://dashscope.aliyuncs.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">大模型版本</label>
+                                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                            <option value="qwen3.7-plus" selected>qwen3.7-plus</option>
+                                            <option value="qwen-max">qwen-max</option>
+                                            <option value="qwen-plus">qwen-plus</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">语音转写模型</label>
+                                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                            <option value="paraformer-realtime-v2" selected>paraformer-realtime-v2</option>
+                                            <option value="paraformer-v2">paraformer-v2</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">文本Embedding模型</label>
+                                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                            <option value="text-embedding-v1" selected>text-embedding-v1</option>
+                                            <option value="text-embedding-v2">text-embedding-v2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 模型参数配置 -->
+                            <div class="mb-8">
+                                <h2 class="text-lg font-bold mb-4 pb-2 border-b border-gray-200">模型参数配置</h2>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                                            温度系数 (Temperature)
+                                            <span class="text-gray-500 text-xs ml-2">值越大回答越有创造性，越小越严谨</span>
+                                        </label>
+                                        <div class="flex items-center gap-4">
+                                            <input type="range" min="0" max="1" step="0.1" value="0.7" class="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                                            <span class="w-10 text-center">0.7</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                                            最大生成长度 (Max Tokens)
+                                        </label>
+                                        <input type="number" value="2048" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                                            上下文窗口大小
+                                        </label>
+                                        <input type="number" value="10" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                        <p class="text-xs text-gray-500 mt-1">保留最近多少轮对话作为上下文</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 操作按钮 -->
+                            <div class="flex gap-3">
+                                <button type="button" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center">
+                                    <i class="fa fa-save mr-2"></i>
+                                    保存配置
+                                </button>
+                                <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center">
+                                    <i class="fa fa-refresh mr-2"></i>
+                                    测试连接
+                                </button>
+                                <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                    重置默认
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

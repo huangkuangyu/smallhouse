@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史记录 - 智能对话辅助驾驶系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-l-4 border-primary;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- 侧边栏 -->
+        <div class="w-64 bg-white shadow-md flex flex-col">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-bold text-primary flex items-center">
+                    <i class="fa fa-comments-o mr-2"></i>
+                    对话辅助系统
+                </h2>
+            </div>
+            <nav class="flex-1 pt-4">
+                <a href="workbench.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-home w-5 text-center mr-3"></i>
+                    <span>工作台</span>
+                </a>
+                <a href="history.html" class="sidebar-item-active flex items-center px-6 py-3 mb-1">
+                    <i class="fa fa-history w-5 text-center mr-3"></i>
+                    <span>历史记录</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-6 py-3 mb-1 text-gray-600 hover:bg-gray-50">
+                    <i class="fa fa-cog w-5 text-center mr-3"></i>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部栏 -->
+            <header class="h-16 bg-white shadow-sm px-6 flex items-center justify-between">
+                <h1 class="text-xl font-semibold">历史对话记录</h1>
+                <div class="flex items-center">
+                    <button class="text-gray-600 mr-4">
+                        <i class="fa fa-bell-o text-lg"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-2">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <span class="text-gray-700">管理员</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区 -->
+            <main class="flex-1 overflow-auto p-6">
+                <!-- 搜索筛选栏 -->
+                <div class="bg-white rounded-xl p-4 card-shadow mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <input type="text" placeholder="搜索对话标题/关键词" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                        </div>
+                        <div>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                <option value="">所有场景</option>
+                                <option value="1">技术面试</option>
+                                <option value="2">HR面试</option>
+                                <option value="3">商务洽谈</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                <option value="">所有评分</option>
+                                <option value="90">90分以上</option>
+                                <option value="80">80-90分</option>
+                                <option value="70">70-80分</option>
+                                <option value="60">60-70分</option>
+                                <option value="0">60分以下</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex-1">
+                                <i class="fa fa-search mr-1"></i> 搜索
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                                <i class="fa fa-refresh mr-1"></i> 重置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对话列表 -->
+                <div class="bg-white rounded-xl card-shadow overflow-hidden">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">对话标题</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">场景</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">时长</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">综合评分</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">创建时间</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">状态</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-600">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <!-- 列表项1 -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-text-o text-primary mr-3"></i>
+                                        <span class="font-medium">张三-Java后端面试</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">技术面试</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">45分钟</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full font-medium">85分</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">2026-06-27 14:30</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full">已完成</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-2">
+                                        <a href="report.html" class="text-primary hover:text-primary/80 text-sm">查看报告</a>
+                                        <button class="text-gray-600 hover:text-primary text-sm">下载</button>
+                                        <button class="text-danger hover:text-danger/80 text-sm">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- 列表项2 -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-text-o text-primary mr-3"></i>
+                                        <span class="font-medium">李四-前端开发面试</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">技术面试</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">32分钟</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-warning/10 text-warning text-xs rounded-full font-medium">72分</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">2026-06-27 10:00</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full">已完成</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-2">
+                                        <a href="report.html" class="text-primary hover:text-primary/80 text-sm">查看报告</a>
+                                        <button class="text-gray-600 hover:text-primary text-sm">下载</button>
+                                        <button class="text-danger hover:text-danger/80 text-sm">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- 列表项3 -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-text-o text-warning mr-3"></i>
+                                        <span class="font-medium">王五-HR面试</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-warning/10 text-warning text-xs rounded-full">HR面试</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">28分钟</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-danger/10 text-danger text-xs rounded-full font-medium">58分</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">2026-06-26 16:20</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full">已完成</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-2">
+                                        <a href="report.html" class="text-primary hover:text-primary/80 text-sm">查看报告</a>
+                                        <button class="text-gray-600 hover:text-primary text-sm">下载</button>
+                                        <button class="text-danger hover:text-danger/80 text-sm">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- 列表项4 -->
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-file-text-o text-success mr-3"></i>
+                                        <span class="font-medium">A公司商务洽谈</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full">商务洽谈</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">58分钟</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full font-medium">92分</span>
+                                </td>
+                                <td class="py-4 px-6 text-gray-600">2026-06-25 11:00</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-2 py-1 bg-success/10 text-success text-xs rounded-full">已完成</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-2">
+                                        <a href="report.html" class="text-primary hover:text-primary/80 text-sm">查看报告</a>
+                                        <button class="text-gray-600 hover:text-primary text-sm">下载</button>
+                                        <button class="text-danger hover:text-danger/80 text-sm">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- 分页 -->
+                    <div class="p-4 border-t border-gray-200 flex justify-between items-center">
+                        <div class="text-sm text-gray-600">共 12 条记录，第 1 / 2 页</div>
+                        <div class="flex items-center gap-2">
+                            <button class="px-3 py-1 border border-gray-300 rounded text-gray-600 hover:bg-gray-50 disabled:opacity-50" disabled>上一页</button>
+                            <button class="px-3 py-1 bg-primary text-white rounded">1</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-gray-600 hover:bg-gray-50">2</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-gray-600 hover:bg-gray-50">下一页</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

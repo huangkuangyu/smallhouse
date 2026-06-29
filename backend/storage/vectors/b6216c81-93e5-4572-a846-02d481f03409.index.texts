@@ -1,0 +1,73 @@
+王阿毛
+Java开发工程师
+电话：138-0000-0000  |  邮箱：wangamaomail.com  |  年龄：30岁  |  籍贯：河北邯郸
+
+教育背景
+邯郸职业技术大学    专科 | 计算机应用技术   2014年9月 — 2017年6月
+主修课程：Java程序设计、数据结构与算法、数据库原理、Web开发技术、计算机网络、操作系统
+
+专业技能
+Java核心：熟练掌握Java核心语法，深入理解JVM内存模型、垃圾回收机制、类加载机制；熟悉Java 8/11/17新特性（Lambda、Stream API、Optional等）
+Spring生态：精通Spring Boot、Spring MVC、Spring Cloud微服务架构；熟练使用Spring Security、Spring Data JPA；具备微服务拆分、服务治理实战经验
+ORM框架：熟练使用MyBatis、MyBatis-Plus、Hibernate进行持久层开发；掌握多数据源配置、分页插件、代码生成器使用
+数据库技术：熟练掌握MySQL，具备索引优化、SQL调优、分库分表、事务隔离级别等实战经验；了解PostgreSQL；熟练使用Redis进行缓存设计
+消息中间件：熟练使用RabbitMQ、Kafka、RocketMQ等消息中间件，具备消息可靠性投递、消费幂等、死信队列等场景的实战经验
+前端技术：熟悉HTML5、CSS3、JavaScript（ES6+）；熟练使用Vue.js、React进行前端开发；掌握Element UI、Ant Design等主流UI框架
+开发工具：熟练使用IntelliJ IDEA、Maven、Git、Docker、Postman、Navicat等开发及运维工具；了解Jenkins、GitLab CI/CD持续集成
+其他技术：了解Elasticsearch全文检索、Quartz定时任务、EasyExcel数据导入导出、Swagger接口文档；具备Linux常用命令及Shell脚本编写能力
+
+工作经历
+北京中科软科技有限公司        2021年3月 — 至今
+高级Java开发工程师
+• 负责公司核心业务系统的后端架构设计与开发，主导微服务拆分工作，系统吞吐量提升300%
+• 使用Spring Boot + Spring Cloud Alibaba技术栈，搭建基
+---SPLIT---
+于Nacos的服务注册与配置中心
+• 主导MySQL数据库优化项目，通过索引重构、SQL调优、读写分离等手段，核心接口响应时间从800ms降至120ms
+• 设计并开发统一认证授权中心（SSO），支持OAuth 2.0和JWT，服务于5个子系统的单点登录需求
+• 带领3人小组完成电商订单中心微服务开发，日均处理订单10万+
+石家庄润泽网络科技有限公司        2018年7月 — 2021年2月
+Java开发工程师
+• 参与公司SaaS平台的后端开发，使用Spring Boot + MyBatis-Plus架构，负责客户管理、合同管理等模块
+• 使用Redis + Lua实现分布式锁，解决高并发场景下的库存超卖问题，QPS提升至5000+
+• 参与系统从SSH框架向Spring Boot的重构工作，完成核心模块的代码迁移和单元测试
+• 使用Vue.js + Element UI完成前后端分离改造，实现权限菜单动态路由
+• 编写Dockerfile和docker-compose配置，搭建Jenkins自动化部署流水线
+邯郸华信软件有限公司        2017年7月 — 2018年6月
+Java开发实习生 / 初级工程师
+• 参与邯郸市住房公积金管理系统的功能迭代，使用SSH框架进行模块开发
+• 负责数据报表模块的开发，使用POI和EasyExcel实现Excel报表导出功能，支持10万级数据量导出
+• 修复系统Bug 50+，参与代码Review，学习并实践单元测试（JUnit）和日志规范
+• 协助DBA进行数据库表结构优化，编写存储过程和触发器，提升数据统计效率
+
+项目经验
+电商全链路订单中心系统（后端负责人）
+技术栈：Spring Boot、Spring Cloud Alibaba、MySQL、Redis、RabbitMQ、Elasticsearch
+▸ 面向B2C电商场景的订单中心微服务系统，涵盖订单创建、支付、发货、售后全流程，支撑日均10万+订单量
+▸ 采用Spring Cloud Alibaba微服务架构，Nacos注册中心，Sentinel流量防护，Seata分布式事务
+▸ 设计订单状态机，使用Redis Lua脚本实现库存预扣减，保证库存一致性
+▸ 引入RabbitMQ延迟队列实现订单超时自动取消，使用Elasticsearch实现订单模糊搜索
+---SPLIT---
+
+▸ 系统上线后稳定运行，订单处理峰值QPS达3000+，接口平均响应时间<150ms
+企业SaaS智能管理平台（核心开发工程师）
+技术栈：Spring Boot、MyBatis-Plus、Vue.js、Element UI、Redis、MySQL
+▸ 面向中小企业的SaaS化管理平台，包含客户管理、销售管理、财务管理、数据分析等模块
+▸ 负责客户管理和合同管理模块开发，设计RBAC权限模型，实现按钮级权限控制
+▸ 使用Redis缓存用户权限信息，减少数据库访问；使用Quartz实现合同到期自动提醒功能
+▸ 参与Docker容器化改造，编写Jenkinsfile实现自动化构建、测试、部署，部署效率提升70%
+▸ 平台累计服务企业客户200+，系统可用性达99.9%
+智能报表数据可视化系统（全栈开发工程师）
+技术栈：Spring Boot、MyBatis、Vue.js、ECharts、EasyExcel、MySQL
+▸ 企业级数据报表平台，支持多数据源接入、自定义报表配置、数据可视化展示和导出
+▸ 设计并实现报表引擎，支持拖拽式字段配置，动态生成SQL查询，无需编码即可生成报表
+▸ 使用EasyExcel实现百万级数据异步导出，采用分片读取+多线程写入策略，导出速度提升10倍
+▸ 集成ECharts实现数据图表展示，支持柱状图、折线图、饼图、热力图等多种图表类型
+▸ 系统已接入公司8条业务线，日均生成报表500+，大幅提升数据分析效率
+
+自我评价
+★ 6年Java开发经验，具备扎实的Java基础和丰富的项目实战经验，熟悉从需求分析、系统设计到上线运维的全流程
+★ 对技术有热情，保持持续学习习惯，关注Java生态前沿技术（虚拟线程、GraalVM、云原生等），善于将新技术落地到实际项目
+★ 具备良好的代码规范意识和文档写作能力，坚持编写单元测试，注重代码可维护性和系统可扩展性
+★ 具备团队协作和项目管理经验，善于沟通，能快速理解业务需求并转化为技术方案，有较强的抗压能力和问题解决能力
+★ 热爱编程，对代码质量有追求，坚信简洁易懂的代码就是最好的文档，持续践行clean code理念

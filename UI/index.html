@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能对话辅助驾驶系统 - UI设计</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        'gray-light': '#F2F3F5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+            .hover-lift {
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            .hover-lift:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12">
+        <div class="text-center mb-16">
+            <h1 class="text-[clamp(2rem,4vw,3.5rem)] font-bold text-dark mb-4">
+                <i class="fa fa-comments-o text-primary mr-3"></i>
+                智能对话辅助驾驶系统
+            </h1>
+            <p class="text-gray-500 text-lg">全场景AI辅助对话，让专业对话更高效</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 工作台卡片 -->
+            <a href="workbench.html" class="block group">
+                <div class="bg-white rounded-xl p-8 card-shadow hover-lift h-full">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                        <i class="fa fa-home text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">工作台</h3>
+                    <p class="text-gray-500 mb-4">场景选择、资料上传、创建对话，一站式操作入口</p>
+                    <div class="text-primary font-medium flex items-center">
+                        查看页面 <i class="fa fa-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 实时对话卡片 -->
+            <a href="conversation.html" class="block group">
+                <div class="bg-white rounded-xl p-8 card-shadow hover-lift h-full">
+                    <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-success/20 transition-colors">
+                        <i class="fa fa-microphone text-success text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">实时对话页面</h3>
+                    <p class="text-gray-500 mb-4">实时录音转写、AI实时建议、对话内容展示，辅助对话全程</p>
+                    <div class="text-success font-medium flex items-center">
+                        查看页面 <i class="fa fa-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 历史记录卡片 -->
+            <a href="history.html" class="block group">
+                <div class="bg-white rounded-xl p-8 card-shadow hover-lift h-full">
+                    <div class="w-16 h-16 bg-warning/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-warning/20 transition-colors">
+                        <i class="fa fa-history text-warning text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">历史记录</h3>
+                    <p class="text-gray-500 mb-4">所有历史对话列表、筛选、搜索，快速查找过往对话</p>
+                    <div class="text-warning font-medium flex items-center">
+                        查看页面 <i class="fa fa-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 报告详情卡片 -->
+            <a href="report.html" class="block group">
+                <div class="bg-white rounded-xl p-8 card-shadow hover-lift h-full">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                        <i class="fa fa-file-text-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">评估报告</h3>
+                    <p class="text-gray-500 mb-4">多维度打分、能力分析、优缺点总结，完整对话评估报告</p>
+                    <div class="text-primary font-medium flex items-center">
+                        查看页面 <i class="fa fa-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 系统设置卡片 -->
+            <a href="settings.html" class="block group">
+                <div class="bg-white rounded-xl p-8 card-shadow hover-lift h-full">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-gray-200 transition-colors">
+                        <i class="fa fa-cog text-gray-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">系统设置</h3>
+                    <p class="text-gray-500 mb-4">API配置、参数设置、存储配置，自定义系统功能</p>
+                    <div class="text-gray-600 font-medium flex items-center">
+                        查看页面 <i class="fa fa-arrow-right ml-2 group-hover:ml-3 transition-all"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="mt-16 text-center text-gray-500">
+            <p>© 2026 智能对话辅助驾驶系统 UI设计稿</p>
+        </div>
+    </div>
+</body>
+</html>
