@@ -29,11 +29,11 @@ CREATE DATABASE IF NOT EXISTS voice_assistant DEFAULT CHARACTER SET utf8mb4 COLL
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=123456
+DB_PASSWORD=你的数据库密码
 DB_NAME=voice_assistant
 
-# 阿里百炼配置（已默认配置好，可直接使用）
-ALI_API_KEY=sk-2702af01d3f648e69e948f7f8fb68822
+# 阿里百炼配置
+ALI_API_KEY=请填写你的阿里百炼API Key
 ```
 
 ### 4. 启动项目
